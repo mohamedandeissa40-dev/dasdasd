@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "phonemod",
+  "version": "${version}",
+  "name": "Phone",
+  "description": "An iPhone-style phone: calls, FaceTime, messages and maps that work across servers.",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.phonemod.PhoneMod"],
+    "client": ["com.phonemod.PhoneClient"],
+    "voicechat": ["com.phonemod.PhoneVoicechatPlugin"]
+  },
+  "depends": { "fabricloader": ">=0.16.0", "fabric-api": "*", "minecraft": "*" },
+  "suggests": { "voicechat": "*" }
+}

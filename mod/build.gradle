@@ -1,0 +1,22 @@
+plugins {
+    // 26.x is unobfuscated: new Loom plugin id, no mappings line. Check https://fabricmc.net/develop if this id changed.
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = 'com.phonemod'
+base { archivesName = 'phonemod' }
+
+repositories {
+    maven { url = 'https://maven.maxhenkel.de/repository/public' } // Simple Voice Chat API
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    compileOnly "de.maxhenkel.voicechat:voicechat-api:${project.svc_api_version}"
+}
+
+tasks.withType(JavaCompile).configureEach { options.release = 25 } // 26.x needs a newer Java than 21 - check the Fabric page
+processResources { inputs.property 'version', project.version; filesMatching('fabric.mod.json') { expand 'version': project.version } }
